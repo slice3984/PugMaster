@@ -388,6 +388,15 @@ export default class StatsModel {
         return top;
     }
 
+    static async getLeaderboardPlayerCount(pickupId: number): Promise<number> {
+        const result = await db.query(`
+            SELECT COUNT(*) as count 
+            FROM player_ratings 
+            WHERE pickup_id = ?
+        `, [pickupId]);
+        return result[0]?.count || 0;
+    }
+
     static async getLeaderboardRatings(pickupConfigId: number, page: number):
         Promise<{
             pickupConfigId: number;
